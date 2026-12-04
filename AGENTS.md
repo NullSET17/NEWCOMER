@@ -51,3 +51,13 @@ pm run build), audit security, and maintain documentation. |
 - **Branch Isolation:** Never commit directly to main. Use eat/backend (A), eat/integration (B), eat/frontend (C), and docs/qa (D).
 - **Pre-Merge Gate:** Run git status (verify zero .env files) and 
 pm run build (must pass cleanly) before merging into main.
+
+---
+
+## 6. Vercel Production Deployment Gate (Final Hour Protocol)
+1. **Zero-Warning Production Build:** Before pushing final changes for Vercel auto-deploy, run 
+pm run build locally and fix every TypeScript or ESLint error (
+ext dev hides errors that fail 
+ext build).
+2. **Environment Variable Sync:** Person A must mirror every key from .env.local into **Vercel Project Settings -> Environment Variables** (Production + Preview) before testing the live .vercel.app link.
+3. **Production Health & Smoke Check:** Once deployed, Person D must verify https://<project>.vercel.app/api/health returns "status": "ok" with all service flags 	rue, and link the live Vercel URL at the top of README.md.
